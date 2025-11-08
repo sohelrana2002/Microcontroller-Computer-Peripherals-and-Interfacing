@@ -1,0 +1,27 @@
+int pirPin = 13;    // PIR sensor output
+int ledPin = 12;    // LED pin
+int buzzerPin = 11; // Buzzer pin
+
+void setup() {
+  pinMode(pirPin, INPUT);           // PIR sensor input
+  pinMode(ledPin, OUTPUT);          // LED output
+  pinMode(buzzerPin, OUTPUT);       // Buzzer output
+  Serial.begin(9600);
+}
+
+void loop() {
+  int motion = digitalRead(pirPin); // Read PIR sensor
+
+  if (motion == HIGH) {             // Motion detected
+    digitalWrite(ledPin, HIGH);     // Turn on LED
+    digitalWrite(buzzerPin, HIGH);  // Turn on buzzer
+    Serial.println("Motion detected!");
+  } 
+  else {                            // No motion
+    digitalWrite(ledPin, LOW);      // Turn off LED
+    digitalWrite(buzzerPin, LOW);   // Turn off buzzer
+    Serial.println("No motion");
+  }
+
+  delay(10); // Small delay for stability
+}

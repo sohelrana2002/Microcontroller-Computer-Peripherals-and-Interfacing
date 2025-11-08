@@ -1,0 +1,19 @@
+int trig=12; 
+int echo=11; 
+
+void setup(){ 
+ pinMode(trig, OUTPUT); 
+ pinMode(echo, INPUT); 
+ Serial.begin(9600); 
+}
+
+void loop(){ 
+ digitalWrite(trig, LOW); 
+ delay(2);  
+ digitalWrite(trig, HIGH); 
+ delay(15);
+ digitalWrite(trig, LOW); 
+ int time = pulseIn(echo,HIGH);   
+ int distance = time * 0.034 / 2; 
+ Serial.println(distance); 
+}

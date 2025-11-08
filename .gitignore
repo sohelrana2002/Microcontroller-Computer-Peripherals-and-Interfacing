@@ -1,0 +1,8 @@
+# Ignore Final Report folder
+
+# Ignore Image folder
+Image/
+Images/
+
+# Ignore all lab-report files with .docx extension anywhere in the project
+format-lab-report.docx
